@@ -46,8 +46,8 @@ pub fn parser(comptime Arg: type, comptime flags: []const Flag) type {
                     switch (flag.kind) {
                         .boolean => {
                             field_types[i] = bool;
-                            field_types[i] = .{
-                                .default_value = &false,
+                            field_attrs[i] = .{
+                                .default_value_ptr = &false,
                                 .@"comptime" = false,
                                 .@"align" = @alignOf(bool),
                             };
