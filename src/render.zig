@@ -138,6 +138,7 @@ pub fn renderTitle(bar: *Bar, title: ?[]const u8) !void {
 
         var x: i32 = bar.text_padding;
         const color = pixman.Image.createSolidFill(&state.config.focusFgColor).?;
+        defer _ = color.unref();
         x += try renderRun(bar.text_padding, buffer, color, bar, run.glyphs, max_glyphs);
         if (run.count > max_glyphs) { // if abbreviated
             _ = try renderRun(x, buffer, color, bar, bar.abbrev_run.glyphs, bar.abbrev_run.count);
@@ -211,6 +212,7 @@ pub fn renderText(bar: *Bar, text: []const u8) !void {
     var x: i32 = 0;
     i = 0;
     const color = pixman.Image.createSolidFill(&state.config.normalFgColor).?;
+    defer _ = color.unref();
     while (i < run.count) : (i += 1) {
         const glyph = run.glyphs[i];
         x += @intCast(glyph.x);
@@ -288,6 +290,7 @@ fn renderTag(
     const glyph_color = tag.fgColor();
     const font = state.config.font;
     const char = pixman.Image.createSolidFill(glyph_color).?;
+    defer _ = char.unref();
     const glyph = try font.rasterizeCharUtf32(tag.label, .default);
     const x = offset + @divFloor(size - glyph.width, 2);
     const y = @divFloor(size - glyph.height, 2);
