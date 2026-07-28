@@ -123,7 +123,8 @@ pub fn main(init: process.Init) anyerror!void {
     state.gpa = init.gpa;
     state.wayland = try Wayland.init();
     state.loop = try Loop.init();
-    var args = try init.minimal.args.toSlice(state.gpa);
+    const args = try init.minimal.args.toSlice(state.gpa);
+    defer state.gpa.free(args);
     state.config = parseFlags(args[1..]) catch |err| {
         log.err("Option parsing failed with: {s}", .{@errorName(err)});
         usage();
